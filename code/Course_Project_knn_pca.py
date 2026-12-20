@@ -42,6 +42,8 @@ from sklearn.preprocessing import StandardScaler, OneHotEncoder, FunctionTransfo
 from sklearn.dummy import DummyRegressor
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import make_scorer, mean_absolute_error, mean_squared_error, r2_score
+import os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))# run from the script's own folder, so csv files are found by name
 
 RANDOM_STATE = 42# one seed for the split and the CV folds, so every run gives the same numbers
 
