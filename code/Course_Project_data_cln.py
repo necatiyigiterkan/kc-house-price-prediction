@@ -11,6 +11,8 @@ from scipy import stats
 from sklearn.decomposition import PCA
 from sklearn.preprocessing import StandardScaler, LabelEncoder
 import os; print(os.getcwd())
+
+os.chdir(os.path.dirname(os.path.abspath(__file__)))# run from the script's own folder, so csv files are found by name
 # %%
 
 df = pd.read_csv('kc_house_data.csv')
