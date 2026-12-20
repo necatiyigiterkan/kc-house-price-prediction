@@ -27,6 +27,8 @@ pd.set_option('display.width', None)# use the full terminal width when printing 
 pd.set_option('display.max_columns', None)# print all columns, no '...' in the middle
 import matplotlib.pyplot as plt
 import seaborn as sns
+import os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))# run from the script's own folder, so csv files are found by name
 
 # %% [markdown]
 # ---
