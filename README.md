@@ -34,6 +34,12 @@ kc-house-price-prediction/
 │   ├── Course_Project_knn_pca.ipynb / .py             k-NN tuning, PCA comparison
 │   ├── Course_Project_residuals.ipynb / .py           test-set results, residual analysis, error map
 │   └── (csv and png files produced by the code)
+├── demo/
+│   ├── save_model.py          trains and saves the final model, selects the sample houses
+│   ├── demo_features.py       feature engineering functions used by the demo
+│   ├── app.py                 Streamlit app
+│   ├── kc_house_clean.csv     cleaned data (copy of the file in code/)
+│   └── demo_screenshot.png
 ├── reports/
 │   ├── progress_report.pdf
 │   └── final_report.pdf
@@ -55,6 +61,25 @@ Run the scripts from inside the code/ folder, in this order (each step uses the 
 6. Course_Project_residuals.py       -> test_results.csv, error_map.png
 The figures of each script open together at the end of that script; close them to continue. The notebooks can be run in the same order with Jupyter.
 Each notebook (.ipynb) contains the same code with outputs and explanations.
+
+## Demo
+
+`demo/` contains a small Streamlit app (interface in Turkish) that runs the final Linear Regression model on five houses from the test set:
+
+```
+cd demo
+python save_model.py
+python -m streamlit run app.py
+```
+
+`save_model.py` has to be run only once. It trains the final model with the same train/test split as the project, prints the test MAE ($72,177) and writes `linreg_model.joblib`, `sample_houses.csv` and `train_houses.csv`. The app then opens in the browser and shows:
+
+1. **Input:** the raw data of the selected house.
+2. **Processing:** the engineered features computed from the raw data.
+3. **Output:** the predicted price next to the real price, with the percentage error.
+4. **What-if:** how the prediction changes when the living area or the grade is changed, or when the house is moved to another zip code (shown on a map). These houses are hypothetical, so they have no real price.
+
+![Demo app](demo/demo_screenshot.png)
 
 ## Results
 Cross-validation results are on the training set (5-fold); test results are on the held-out 20 % test set, which was used only once, after all tuning.
