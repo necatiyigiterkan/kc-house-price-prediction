@@ -79,7 +79,7 @@ python -m streamlit run app.py
 3. **Output:** the predicted price next to the real price, with the percentage error.
 4. **What-if:** how the prediction changes when the living area or the grade is changed, or when the house is moved to another zip code (shown on a map). These houses are hypothetical, so they have no real price.
 
-![Demo app](demo/demo_screenshot.png)
+![Demo app](DEMO/demo_screenshot.png)
 
 ## Results
 Cross-validation results are on the training set (5-fold); test results are on the held-out 20 % test set, which was used only once, after all tuning.
